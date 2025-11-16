@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Crear un Presupuesto";
+}
+
+@model Presupuestos
+
+<h2> Crear Presupuesto </h2>
+
+<form asp-controller="Presupuestos" asp-action="Create" method="Post">
+
+    <label asp-for="NombreDestinatario"> Nombre Destinatario:</label> <br />
+    <input asp-for="NombreDestinatario" class="form-control" required />
+
+    <label asp-for="FechaCreacion">Fecha de Creacion:</label>
+    <input asp-for="FechaCreacion" type="datetime-local" class="form-control" required />
+
+    <button type="submit" class="btn btn-primary"> Guardar </button>
+
+    
+</form>

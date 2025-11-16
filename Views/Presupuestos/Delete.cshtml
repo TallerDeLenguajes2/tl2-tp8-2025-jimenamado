@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Eliminar Presupuesto";
+}
+
+@model Presupuestos
+
+<h2> ¿Esta seguro que desea eliminar el producto?</h2>
+<p> <strong>Nombre Destinatario</strong>@Model.NombreDestinatario</p>
+<p><strong> Fecha de Creacion </strong> @Model.FechaCreacion</p>
+
+<form asp-controller="Presupuestos" asp-action="DeleteConfirmed" method="Post">
+
+    <!--campo oculto para el id -->
+    <input asp-for="IdPresupuesto" name="id" type="hidden"/>
+
+    <button type="submit" class="btn btn-danger">Confirmar</button>
+    <a asp-action="Index" class="btn btn-light">Cancelar</a>
+
+</form>

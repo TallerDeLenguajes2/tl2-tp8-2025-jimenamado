@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Listado de presupuestos";
+}
+
+@model List<Presupuestos>
+
+<h2>Listado de Presupuestos</h2>
+<p>
+    <a asp-controller="Presupuestos" asp-action="Create" class="btn btn-success"> Crear Presupuesto </a>
+</p>
+
+<table  class="table table-white table-hover">
+    <thead>
+        <tr>
+            <th>Id Presupuesto</th>
+            <th>Destinatario</th>
+            <th>Fecha de creacion</th>
+            <th>Acciones</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var presupuestoX in Model)
+        {
+            <tr>
+                <td>@presupuestoX.IdPresupuesto</td>
+                <td>@presupuestoX.NombreDestinatario</td>
+                <td>@presupuestoX.FechaCreacion</td>
+                <td>
+                    <a asp-controller="Presupuestos" asp-action="Details" asp-route-id = "@presupuestoX.IdPresupuesto"  class="btn btn-primary">Detalle Presupuesto</a>
+                </td>
+                <td>
+                    <a asp-controller="Presupuestos" asp-action="Edit" asp-route-id="@presupuestoX.IdPresupuesto" class="btn btn-secondary"> Modificar</a>
+                </td>
+                <td>
+                    <a asp-controller="Presupuestos"asp-action="Delete" asp-route-id="@presupuestoX.IdPresupuesto" class="btn btn-danger"> Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+<table/>

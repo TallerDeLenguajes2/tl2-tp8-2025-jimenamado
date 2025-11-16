@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Editar Presupuesto";
+}
+
+@model Presupuestos
+
+<h2> Modificar Presupuesto</h2>
+
+<form asp-controller="Presupuestos" asp-action="Edit" method="Post">
+    
+    <!--campo oculto para el id -->
+    <input asp-for="IdPresupuesto" type="hidden" />
+
+    <label>Nombre Destinatario:</label>
+    <input asp-for="NombreDestinatario" class="form-control" required/></br>
+
+    <label>Fecha de Creacion</label>
+    <input asp-for="FechaCreacion" class="form-control" required/></br>
+
+    <button type="submit" class="btn btn-primary"> Guardar Cambios </button>
+
+</form>
